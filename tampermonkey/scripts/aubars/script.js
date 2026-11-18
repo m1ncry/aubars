@@ -18,7 +18,7 @@
     '18/000001',
     '18/000002',
   ];
-  async function main() {
+  const main = async () => {
     for (let i = 0; i < CARDS.length; i++) {
       try {
         console.log(
@@ -43,7 +43,7 @@
   );
 
   // processCard
-  async function processCard(card) {
+  const processCard = async (card) => {
     await setCard(card);
     await clickOnFindButton();
     await clickOnEditCardLink();
@@ -53,31 +53,31 @@
     await clickOnSaveRegistrationButton();
     await clickOnSaveCardButton();
   }
-  async function setCard(card) {
+  const setCard = async (card) => {
     const input = await waitForElement(
       'input[placeholder="Номер карты"]',
     );
     input.value = card;
   }
-  async function clickOnFindButton() {
+  const clickOnFindButton = async () => {
     const button = await waitForElement(
       'table[name="ButSearchPatient"]',
     );
     button.click();
   }
-  async function clickOnEditCardLink() {
+  const clickOnEditCardLink = async () => {
     const link = await waitForElement(
       'td[name="CARD_NUMBER_COL"] a',
     );
     link.click();
   }
-  async function clickOnMedicalOrganizationTab() {
+  const clickOnMedicalOrganizationTab = async () => {
     const tab = await waitForElement(
       'div[name="PMC_AnketaPageControl2"] .TabCenter',
     );
     tab.click();
   }
-  async function clickOnEditRegistrationButton() {
+  const clickOnEditRegistrationButton = async () => {
     const button = await waitForElement(
       [
         '#PopUp_Menu_P_AGENT_REGISTRATION_GRID',
@@ -87,19 +87,19 @@
     );
     button.click();
   }
-  async function selectRegistrationType() {
+  const selectRegistrationType = async () => {
     await selectOptionWithValue(
       'REG_TYPE',
       REGISTRATION_TYPE_TERRITORY,
     );
   }
-  async function clickOnSaveRegistrationButton() {
+  const clickOnSaveRegistrationButton = async () => {
     const button = await waitForElement(
       'table[name="BUTTON_OK"]',
     );
     button.click();
   }
-  async function clickOnSaveCardButton() {
+  const clickOnSaveCardButton = async () => {
     const button = await waitForElement(
       'table[cmptype="Button"][onclick*="closeWindow"]',
     );
@@ -107,7 +107,7 @@
   }
 
   // bars
-  async function selectOptionWithValue(name, value) {
+  const selectOptionWithValue = async (name, value) => {
     const select = await waitForElement(
       `table[name="${name}"]`,
     );
