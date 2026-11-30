@@ -44,6 +44,59 @@
 
   // processCard
   const processCard = async (card) => {
+    const setCard = async (card) => {
+      const input = await waitForElement(
+        'input[placeholder="Номер карты"]',
+      );
+      input.value = card;
+    }
+    const clickOnFindButton = async () => {
+      const button = await waitForElement(
+        'table[name="ButSearchPatient"]',
+      );
+      button.click();
+    }
+    const clickOnEditCardLink = async () => {
+      const link = await waitForElement(
+        'td[name="CARD_NUMBER_COL"] a',
+      );
+      link.click();
+    }
+    const clickOnMedicalOrganizationTab = async () => {
+      const tab = await waitForElement(
+        'div[name="PMC_AnketaPageControl2"] .TabCenter',
+      );
+      tab.click();
+    }
+    const clickOnEditRegistrationButton = async () => {
+      const button = await waitForElement(
+        [
+          '#PopUp_Menu_P_AGENT_REGISTRATION_GRID',
+          'tr.item-base',
+          'img.edit',
+        ].join(" "),
+      );
+      button.click();
+    }
+    const selectRegistrationType = async () => {
+      await selectOptionWithValue(
+        'REG_TYPE',
+        REGISTRATION_TYPE_TERRITORY,
+      );
+    }
+    const clickOnSaveRegistrationButton = async () => {
+      const button = await waitForElement(
+        'table[name="BUTTON_OK"]',
+      );
+      button.click();
+    }
+    const clickOnSaveCardButton = async () => {
+      const button = await waitForElement(
+        'table[cmptype="Button"][onclick*="closeWindow"]',
+      );
+      button.click();
+    }
+
     await setCard(card);
     await clickOnFindButton();
     await clickOnEditCardLink();
@@ -52,58 +105,6 @@
     await selectRegistrationType();
     await clickOnSaveRegistrationButton();
     await clickOnSaveCardButton();
-  }
-  const setCard = async (card) => {
-    const input = await waitForElement(
-      'input[placeholder="Номер карты"]',
-    );
-    input.value = card;
-  }
-  const clickOnFindButton = async () => {
-    const button = await waitForElement(
-      'table[name="ButSearchPatient"]',
-    );
-    button.click();
-  }
-  const clickOnEditCardLink = async () => {
-    const link = await waitForElement(
-      'td[name="CARD_NUMBER_COL"] a',
-    );
-    link.click();
-  }
-  const clickOnMedicalOrganizationTab = async () => {
-    const tab = await waitForElement(
-      'div[name="PMC_AnketaPageControl2"] .TabCenter',
-    );
-    tab.click();
-  }
-  const clickOnEditRegistrationButton = async () => {
-    const button = await waitForElement(
-      [
-        '#PopUp_Menu_P_AGENT_REGISTRATION_GRID',
-        'tr.item-base',
-        'img.edit',
-      ].join(" "),
-    );
-    button.click();
-  }
-  const selectRegistrationType = async () => {
-    await selectOptionWithValue(
-      'REG_TYPE',
-      REGISTRATION_TYPE_TERRITORY,
-    );
-  }
-  const clickOnSaveRegistrationButton = async () => {
-    const button = await waitForElement(
-      'table[name="BUTTON_OK"]',
-    );
-    button.click();
-  }
-  const clickOnSaveCardButton = async () => {
-    const button = await waitForElement(
-      'table[cmptype="Button"][onclick*="closeWindow"]',
-    );
-    button.click();
   }
 
   // bars
