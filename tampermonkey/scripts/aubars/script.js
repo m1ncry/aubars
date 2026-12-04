@@ -9,7 +9,7 @@
 // @grant        GM_registerMenuCommand
 // ==/UserScript==
 
-(function () {
+(() => {
   // main
   'use strict';
   const REGISTRATION_TYPE_TERRITORY = 1;
