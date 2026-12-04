@@ -10,7 +10,7 @@
 // ==/UserScript==
 
 (() => {
-  // main
+  // script
   'use strict';
   const REGISTRATION_TYPE_TERRITORY = 1;
   const CARDS = [
