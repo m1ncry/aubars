@@ -42,7 +42,6 @@
     main,
   );
 
-  // processCard
   const processCard = async (card) => {
     const setCard = async (card) => {
       const input = await waitForElement(
