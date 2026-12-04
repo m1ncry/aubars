@@ -18,7 +18,7 @@
     '18/000001',
     '18/000002',
   ];
-  const main = async () => {
+  const run = async () => {
     for (let i = 0; i < CARDS.length; i++) {
       try {
         console.log(
@@ -39,7 +39,7 @@
   }
   GM_registerMenuCommand(
     'Установить тип привязки для множества карт',
-    main,
+    run,
   );
 
   const processCard = async (card) => {
