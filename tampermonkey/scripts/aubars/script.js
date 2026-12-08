@@ -38,10 +38,13 @@
       console.log('Все карты обработаны.');
     }
 
-    GM_registerMenuCommand(
-      'Установить тип привязки для множества карт',
-      run,
-    );
+    const addRunToMenu = () => {
+      GM_registerMenuCommand(
+        'Установить тип привязки для множества карт',
+        run,
+      );
+    }
+    addRunToMenu();
 
     const processCard = async (card) => {
       const setCard = async (card) => {
