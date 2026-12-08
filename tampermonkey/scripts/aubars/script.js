@@ -9,102 +9,108 @@
 // @grant        GM_registerMenuCommand
 // ==/UserScript==
 
-(() => {
-  // script
+(async () => {
   'use strict';
-  const REGISTRATION_TYPE_TERRITORY = 1;
-  const CARDS = [
-    '18/033663',
-    '18/000001',
-    '18/000002',
-  ];
-  const run = async () => {
-    for (let i = 0; i < CARDS.length; i++) {
-      try {
-        console.log(
-          '=== Обработка карты:',
-          CARDS[i],
-          '===',
-        );
-        await processCard(CARDS[i]);
-        console.log(
-          `Карта ${CARDS[i]} обработана`,
-          `(${i + 1}/${CARDS.length})`,
-        );
-      } catch (e) {
-        console.error(`Ошибка на карте ${CARDS[i]}:`, e);
+  const script = async () => {
+    const REGISTRATION_TYPE_TERRITORY = 1;
+    const CARDS = [
+      '18/033663',
+      '18/000001',
+      '18/000002',
+    ];
+    const run = async () => {
+      for (let i = 0; i < CARDS.length; i++) {
+        try {
+          console.log(
+            '=== Обработка карты:',
+            CARDS[i],
+            '===',
+          );
+          await processCard(CARDS[i]);
+          console.log(
+            `Карта ${CARDS[i]} обработана`,
+            `(${i + 1}/${CARDS.length})`,
+          );
+        } catch (e) {
+          console.error(`Ошибка на карте ${CARDS[i]}:`, e);
+        }
       }
-    }
-    console.log('Все карты обработаны.');
-  }
-  GM_registerMenuCommand(
-    'Установить тип привязки для множества карт',
-    run,
-  );
-
-  const processCard = async (card) => {
-    const setCard = async (card) => {
-      const input = await waitForElement(
-        'input[placeholder="Номер карты"]',
-      );
-      input.value = card;
-    }
-    const clickOnFindButton = async () => {
-      const button = await waitForElement(
-        'table[name="ButSearchPatient"]',
-      );
-      button.click();
-    }
-    const clickOnEditCardLink = async () => {
-      const link = await waitForElement(
-        'td[name="CARD_NUMBER_COL"] a',
-      );
-      link.click();
-    }
-    const clickOnMedicalOrganizationTab = async () => {
-      const tab = await waitForElement(
-        'div[name="PMC_AnketaPageControl2"] .TabCenter',
-      );
-      tab.click();
-    }
-    const clickOnEditRegistrationButton = async () => {
-      const button = await waitForElement(
-        [
-          '#PopUp_Menu_P_AGENT_REGISTRATION_GRID',
-          'tr.item-base',
-          'img.edit',
-        ].join(" "),
-      );
-      button.click();
-    }
-    const selectRegistrationType = async () => {
-      await selectOptionWithValue(
-        'REG_TYPE',
-        REGISTRATION_TYPE_TERRITORY,
-      );
-    }
-    const clickOnSaveRegistrationButton = async () => {
-      const button = await waitForElement(
-        'table[name="BUTTON_OK"]',
-      );
-      button.click();
-    }
-    const clickOnSaveCardButton = async () => {
-      const button = await waitForElement(
-        'table[cmptype="Button"][onclick*="closeWindow"]',
-      );
-      button.click();
+      console.log('Все карты обработаны.');
     }
 
-    await setCard(card);
-    await clickOnFindButton();
-    await clickOnEditCardLink();
-    await clickOnMedicalOrganizationTab();
-    await clickOnEditRegistrationButton();
-    await selectRegistrationType();
-    await clickOnSaveRegistrationButton();
-    await clickOnSaveCardButton();
-  }
+    GM_registerMenuCommand(
+      'Установить тип привязки для множества карт',
+      run,
+    );
+
+    const processCard = async (card) => {
+      const setCard = async (card) => {
+        const input = await waitForElement(
+          'input[placeholder="Номер карты"]',
+        );
+        input.value = card;
+      }
+      const clickOnFindButton = async () => {
+        const button = await waitForElement(
+          'table[name="ButSearchPatient"]',
+        );
+        button.click();
+      }
+      const clickOnEditCardLink = async () => {
+        const link = await waitForElement(
+          'td[name="CARD_NUMBER_COL"] a',
+        );
+        link.click();
+      }
+      const clickOnMedicalOrganizationTab = async () => {
+        const tab = await waitForElement(
+          'div[name="PMC_AnketaPageControl2"] .TabCenter',
+        );
+        tab.click();
+      }
+      const clickOnEditRegistrationButton = async () => {
+        const button = await waitForElement(
+          [
+            '#PopUp_Menu_P_AGENT_REGISTRATION_GRID',
+            'tr.item-base',
+            'img.edit',
+          ].join(" "),
+        );
+        button.click();
+      }
+      const selectRegistrationType = async () => {
+        await selectOptionWithValue(
+          'REG_TYPE',
+          REGISTRATION_TYPE_TERRITORY,
+        );
+      }
+      const clickOnSaveRegistrationButton = async () => {
+        const button = await waitForElement(
+          'table[name="BUTTON_OK"]',
+        );
+        button.click();
+      }
+      const clickOnSaveCardButton = async () => {
+        const button = await waitForElement(
+          [
+            'table[cmptype="Button"]',
+            '[onclick*="closeWindow"]',
+          ].join(""),
+        );
+        button.click();
+      }
+
+      await setCard(card);
+      await clickOnFindButton();
+      await clickOnEditCardLink();
+      await clickOnMedicalOrganizationTab();
+      await clickOnEditRegistrationButton();
+      await selectRegistrationType();
+      await clickOnSaveRegistrationButton();
+      await clickOnSaveCardButton();
+    }
+  };
+  await script();
 
   // bars
   const selectOptionWithValue = async (name, value) => {
@@ -145,16 +151,16 @@
     input.value = caption ? caption.textContent.trim() : '';
 
     input.dispatchEvent(
-      new Event('change', { bubbles: true }),
+      new Event('change', {bubbles: true}),
     );
     select.dispatchEvent(
-      new Event('change', { bubbles: true }),
+      new Event('change', {bubbles: true}),
     );
     input.dispatchEvent(
-      new Event('input', { bubbles: true }),
+      new Event('input', {bubbles: true}),
     );
     input.dispatchEvent(
-      new Event('blur', { bubbles: true }),
+      new Event('blur', {bubbles: true}),
     );
   }
 
