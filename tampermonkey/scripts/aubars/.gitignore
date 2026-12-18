@@ -1,0 +1,6 @@
+#exclude-all
+*
+
+#include-on-first-level
+!/package.json
+!/script.js

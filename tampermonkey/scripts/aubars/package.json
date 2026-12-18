@@ -1,0 +1,10 @@
+{
+  "name": "aubars-set-registration-type-for-many-cards",
+  "version": "0.1.0",
+  "description": "Sets registration type for many cards",
+  "main": "script.js",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/tampermonkey": "^5.5.0"
+  }
+}
